@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline QR Code Generator tutorial: make QR codes in Chrome</title>
+    <meta
+      name="description"
+      content="Turn the current page's address or any selected text into a QR code in Chrome. Edit the text, change the colors, and save the code as a PNG, all offline."
+    />
+    <meta
+      name="keywords"
+      content="QR code generator, offline QR code, QR code editor, URL to QR code, text to QR code, QR code PNG, QR code colors, Chrome extension"
+    />
+    <link rel="canonical" href="https://doctorlai.github.io/simple-qr-code/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Offline QR Code Generator tutorial: make QR codes in Chrome"
+    />
+    <meta
+      property="og:description"
+      content="Turn the current page's address or any selected text into a QR code in Chrome. Edit the text, change the colors, and save the code as a PNG, all offline."
+    />
+    <meta
+      property="og:url"
+      content="https://doctorlai.github.io/simple-qr-code/"
+    />
+    <meta
+      property="og:image"
+      content="https://doctorlai.github.io/simple-qr-code/popup.png"
+    />
+    <meta name="twitter:card" content="summary" />
+    <script async src="https://doctorlai.github.io/ga.js"></script>
+    <!-- ADSENSE -->
+    <style>
+      :root {
+        color-scheme: light dark;
+        --surface: #f6f8fa;
+        --border: #d0d7de;
+        --link: #0645ad;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --surface: #252932;
+          --border: #4b515d;
+          --link: #ffde59;
+        }
+      }
+
+      body {
+        font:
+          1rem / 1.65 system-ui,
+          sans-serif;
+        max-width: 48rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+
+      a,
+      a:visited {
+        color: var(--link);
+      }
+
+      code {
+        overflow-wrap: break-word;
+      }
+
+      pre {
+        background: var(--surface);
+        border-radius: 0.35rem;
+        font-size: 0.875rem;
+        overflow-x: auto;
+        padding: 0.75rem 1rem;
+      }
+
+      img {
+        border: 1px solid var(--border);
+        border-radius: 0.35rem;
+        height: auto;
+        max-width: 100%;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        margin-top: 2rem;
+        padding-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Offline QR Code Generator tutorial</h1>
+      <p>
+        Offline QR Code Generator/Editor is a Chrome extension that turns the
+        current page's address, or any text you select, into a QR code. It makes
+        the codes on your computer and sends nothing over the internet.
+      </p>
+      <p>
+        In this tutorial you install the extension, make QR codes from a page
+        and from selected text, and save one in your own colors.
+      </p>
+      <p>
+        <a
+          href="https://chromewebstore.google.com/detail/offline-qr-code-generator/kfhbhjigpkcbpmknfomdobahejfajado"
+          >Chrome Web Store</a
+        >
+        ·
+        <a href="https://github.com/doctorlai/simple-qr-code">Source code</a>
+      </p>
+    </header>
+    <main>
+      <h2>1. Install the extension</h2>
+      <p>
+        Open the extension in the
+        <a
+          href="https://chromewebstore.google.com/detail/offline-qr-code-generator/kfhbhjigpkcbpmknfomdobahejfajado"
+          >Chrome Web Store</a
+        >
+        and click <b>Add to Chrome</b>. To keep its icon in the toolbar, click
+        the puzzle-piece icon, then the pin next to
+        <b>Offline QR Code Generator/Editor</b>.
+      </p>
+      <p>To run it from the source code instead, download the code with Git:</p>
+      <pre
+        tabindex="0"
+      ><code>git clone https://github.com/doctorlai/simple-qr-code.git</code></pre>
+      <p>
+        Then open <code>chrome://extensions</code>, turn on
+        <b>Developer mode</b>, click <b>Load unpacked</b>, and select the inner
+        <code>simple-qr-code</code> folder, the one that contains
+        <code>manifest.json</code>.
+      </p>
+
+      <h2>2. Make a QR code for the current page</h2>
+      <p>
+        Click the extension's icon, or press <kbd>Alt+Shift+Q</kbd>. The popup
+        shows the page's address and its QR code. Point your phone's camera at
+        the code to open the page on your phone.
+      </p>
+      <p>
+        <img
+          src="popup.png"
+          width="346"
+          height="567"
+          alt="The popup, with the QR text box, the QR code, and the Download, Copy, and Reset URL buttons"
+        />
+      </p>
+
+      <h2>3. Make a QR code from selected text</h2>
+      <p>
+        Select some text on a page, right-click it, and choose
+        <b>Create QR Code from Selection or Tab URL</b>. The popup opens with a
+        code for that text. If nothing is selected, you get a code for the
+        page's address.
+      </p>
+
+      <h2>4. Edit, save, or copy</h2>
+      <p>
+        Type in the <b>QR text</b> box, and the code changes as you type. Below
+        the code are three buttons:
+      </p>
+      <ul>
+        <li>
+          <b>Download</b> saves the code as a PNG image. The image has no white
+          border, so leave some white space around it when you print it or put
+          it on a page. Scanners need that space.
+        </li>
+        <li><b>Copy</b> copies the text, not the image.</li>
+        <li><b>Reset URL</b> brings back the current page's address.</li>
+      </ul>
+
+      <h2>5. Change the colors and theme</h2>
+      <p>
+        Click <b>Settings</b> in the popup. Your changes are saved as you make
+        them.
+      </p>
+      <p>
+        <img
+          src="options.png"
+          width="484"
+          height="816"
+          alt="The options page, with the theme, the QR code colors, and the context menu setting"
+        />
+      </p>
+      <ul>
+        <li>
+          <b>Theme</b> sets the look of the extension. <b>Auto</b> follows your
+          computer's light or dark setting.
+        </li>
+        <li>
+          <b>QR code colors</b> sets the color of the dots and the background.
+          Keep the dots much darker than the background, because some scanners
+          can't read light dots on a dark background.
+        </li>
+        <li>
+          <b>Context menu</b> lets you hide the right-click item from step 3.
+        </li>
+      </ul>
+      <p>
+        To change the keyboard shortcut, open
+        <code>chrome://extensions/shortcuts</code>.
+      </p>
+
+      <h2>If something goes wrong</h2>
+      <ul>
+        <li>
+          <b>The popup says the text is too long.</b> A code can hold 1,270
+          English letters or about 420 Chinese characters. Use shorter text, or
+          a link to it.
+        </li>
+        <li>
+          <b>Your phone can't read the code.</b> The longer the text, the
+          smaller the dots, so try shorter text first. If you changed the
+          colors, go back to black on white.
+        </li>
+        <li>
+          <b>The keyboard shortcut does nothing.</b> Another extension may
+          already use it. Set a different one at
+          <code>chrome://extensions/shortcuts</code>.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p>
+        This page uses Google Analytics and may show Google AdSense ads. Both
+        use cookies. The extension itself has neither.
+        <a
+          href="https://github.com/doctorlai/simple-qr-code/blob/main/PRIVACY.md#tutorial-site"
+          >Privacy policy</a
+        >
+        ·
+        <a href="https://adssettings.google.com/"
+          >Opt out of personalized ads</a
+        >
+      </p>
+      <p>
+        <a href="https://github.com/doctorlai/simple-qr-code/issues"
+          >Report a problem</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>

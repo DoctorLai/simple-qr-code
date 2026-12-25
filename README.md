@@ -5,7 +5,6 @@
 <!-- Build & project -->
 
 [![CI](https://github.com/doctorlai/simple-qr-code/actions/workflows/ci.yml/badge.svg)](https://github.com/doctorlai/simple-qr-code/actions/workflows/ci.yml)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/doctorlai/simple-qr-code)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-43853d?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Manifest V3](https://img.shields.io/badge/manifest-v3-4285F4?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
 
@@ -15,9 +14,19 @@
 [![Users](https://img.shields.io/chrome-web-store/users/kfhbhjigpkcbpmknfomdobahejfajado?label=users)](https://chrome.google.com/webstore/detail/simple-qr-code-offline-no/kfhbhjigpkcbpmknfomdobahejfajado)
 [![Rating](https://img.shields.io/chrome-web-store/rating/kfhbhjigpkcbpmknfomdobahejfajado?label=rating)](https://chrome.google.com/webstore/detail/simple-qr-code-offline-no/kfhbhjigpkcbpmknfomdobahejfajado)
 
-<!-- Repository -->
+<!-- Contributing & policies -->
 
 [![License: MIT](https://img.shields.io/github/license/doctorlai/simple-qr-code?color=blue)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Code style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://github.com/prettier/prettier)
+[![Privacy Policy](https://img.shields.io/badge/privacy-policy-0f766e)](PRIVACY.md)
+[![Security Policy](https://img.shields.io/badge/security-policy-c0392b)](SECURITY.md)
+
+<details>
+<summary>Repository activity and languages</summary>
+
+<!-- Repository -->
+
 [![Stars](https://img.shields.io/github/stars/doctorlai/simple-qr-code?logo=github)](https://github.com/doctorlai/simple-qr-code/stargazers)
 [![Forks](https://img.shields.io/github/forks/doctorlai/simple-qr-code?logo=github)](https://github.com/doctorlai/simple-qr-code/network/members)
 [![Watchers](https://img.shields.io/github/watchers/doctorlai/simple-qr-code?logo=github)](https://github.com/doctorlai/simple-qr-code/watchers)
@@ -31,16 +40,12 @@
 [![Repo size](https://img.shields.io/github/repo-size/doctorlai/simple-qr-code?logo=github)](https://github.com/doctorlai/simple-qr-code)
 [![Top language](https://img.shields.io/github/languages/top/doctorlai/simple-qr-code?logo=javascript)](https://github.com/doctorlai/simple-qr-code)
 
-<!-- Contributing & policies -->
+</details>
 
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Code style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://github.com/prettier/prettier)
-[![Privacy Policy](https://img.shields.io/badge/privacy-policy-0f766e)](PRIVACY.md)
-[![Security Policy](https://img.shields.io/badge/security-policy-c0392b)](SECURITY.md)
+[Tutorial](https://doctorlai.github.io/simple-qr-code/) · [Ask DeepWiki](https://deepwiki.com/doctorlai/simple-qr-code)
 
-![Popup screenshot](screenshot.jpg)
-<img width="457" height="850" alt="image" src="https://github.com/user-attachments/assets/750defca-7429-4eba-ad25-d54cfceb460f" />
-<img width="814" height="1226" alt="image" src="https://github.com/user-attachments/assets/44e4bc8f-ecaa-454e-8c8f-f69cf404b004" />
+<img width="457" height="850" alt="Popup with the QR text, the QR code, and its buttons" src="https://github.com/user-attachments/assets/750defca-7429-4eba-ad25-d54cfceb460f" />
+<img width="814" height="1226" alt="Options page with the theme, QR colors, and context menu setting" src="https://github.com/user-attachments/assets/44e4bc8f-ecaa-454e-8c8f-f69cf404b004" />
 
 ## Features
 
@@ -53,7 +58,7 @@
 - **Keyboard shortcut** - press `Alt+Shift+Q` to open the popup without reaching for the mouse (re-bind it at `chrome://extensions/shortcuts`).
 - **Custom QR colors** - pick any foreground and background color from the options page, with a live preview.
 - **Light, dark & auto themes** - choose a theme in the options, or let it follow your system automatically.
-- **Clean, ads-free UI** - no author links, no tracking, no nonsense.
+- **Clean, ads-free UI** - no tracking, no nonsense.
 - **Localized store listing** - the extension name and description ship in 29 Chrome locales, including English, Chinese, Arabic, Bengali, German, Spanish, Persian, French, Gujarati, Hindi, Indonesian, Italian, Japanese, Korean, Marathi, Dutch, Polish, Portuguese, Russian, Tamil, Telugu, Thai, Turkish, Urdu, and Vietnamese.
 
 ## Install
@@ -75,7 +80,7 @@
 - **Selected text to QR:** highlight text on any page, right-click, and choose _"Create QR Code from Selection or Tab URL"_. The popup opens pre-filled with the selected text; if nothing is selected, it uses the current tab URL.
 - **Customize colors & theme:** open the extension **Options** to set the QR foreground/background colors and choose an Auto / Light / Dark theme.
 - **Keyboard shortcut:** press `Alt+Shift+Q` (configurable at `chrome://extensions/shortcuts`) to open the popup for the current tab.
-- **Hide the context menu:** open the extension **Options** and tick _"Hide context menu"_.
+- **Hide the context menu:** open the extension **Options** and tick the box under **Context menu**.
 
 ## Permissions
 
@@ -108,6 +113,7 @@ Requires [Node.js](https://nodejs.org/) **>= 18**.
 npm install        # install dev tooling
 npm run check      # lint + format check + tests with coverage threshold
 npm run build      # package dist/simple-qr-code-v<version>.zip for the Web Store
+npm run build:site # build the tutorial site into dist/site/
 ```
 
 | Script                 | Description                                  |
@@ -120,9 +126,16 @@ npm run build      # package dist/simple-qr-code-v<version>.zip for the Web Stor
 | `npm run coverage`     | Run tests and enforce the coverage threshold |
 | `npm run check`        | Lint + format check + coverage               |
 | `npm run build`        | Build the Chrome Web Store zip into `dist/`  |
+| `npm run build:site`   | Build the tutorial site into `dist/site/`    |
 | `npm run ci`           | `check` followed by `build`                  |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
+
+### Tutorial site
+
+CI deploys the [tutorial](https://doctorlai.github.io/simple-qr-code/) in
+[`docs/`](docs) to GitHub Pages from `main`. To turn its ads on or off, or to
+change the AdSense client ID, edit [`docs/site.json`](docs/site.json).
 
 ## Project structure
 
@@ -134,7 +147,9 @@ simple-qr-code/        # the unpacked extension (manifest.json at its root)
     lib/qrutils.js     # pure, unit-tested helpers
   _locales/            # i18n message catalogs
   images/              # icons
+docs/                  # tutorial site and its AdSense settings
 scripts/build.js       # packages the extension into dist/*.zip
+scripts/build-site.js  # builds the tutorial site into dist/site/
 test/                  # Jest unit tests
 ```
 
