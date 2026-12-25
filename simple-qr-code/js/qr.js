@@ -72,7 +72,6 @@ document.addEventListener(
                 height: 250,
                 colorDark: colorDark,
                 colorLight: colorLight,
-                padding: 120,
                 correctLevel: QRCode.CorrectLevel.H,
               });
             }
@@ -105,12 +104,26 @@ document.addEventListener(
               setStatus(successMessage || appName);
             }
 
+            // The code fills its canvas, but scanners need a border 4 dots wide.
+            // The largest dots, in a code 21 dots wide, make that 48 pixels.
+            function addBorder(canvas) {
+              const border = 48;
+              const bordered = document.createElement("canvas");
+              bordered.width = canvas.width + 2 * border;
+              bordered.height = canvas.height + 2 * border;
+              const context = bordered.getContext("2d");
+              context.fillStyle = colorLight;
+              context.fillRect(0, 0, bordered.width, bordered.height);
+              context.drawImage(canvas, border, border);
+              return bordered;
+            }
+
             function downloadQR() {
               const canvas = qrcodeContainer.querySelector("canvas");
               const img = qrcodeContainer.querySelector("img");
               let dataUrl = null;
               if (canvas && typeof canvas.toDataURL === "function") {
-                dataUrl = canvas.toDataURL("image/png");
+                dataUrl = addBorder(canvas).toDataURL("image/png");
               } else if (img && img.src) {
                 dataUrl = img.src;
               }

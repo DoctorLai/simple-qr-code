@@ -37,7 +37,7 @@ function openPopup(url) {
   for (const file of ["qrcode.min.js", "qr.js"]) {
     vm.runInContext(fs.readFileSync(path.join(jsDir, file), "utf8"), context);
   }
-  return { elements, clickHandlers, QRCode: context.QRCode };
+  return { ...context, elements, clickHandlers };
 }
 
 describe("popup", () => {
@@ -48,6 +48,27 @@ describe("popup", () => {
       "Text is too long to encode as a QR code."
     );
     expect(Object.keys(clickHandlers)).toContain("#open-options");
+  });
+
+  test("downloads the code with the border that scanners need", () => {
+    const { elements, clickHandlers, document } = openPopup("https://a.dev");
+    const code = { width: 250, height: 250, toDataURL: () => "data:code" };
+    const bordered = {
+      getContext: () => ({ fillRect() {}, drawImage() {} }),
+      toDataURL: () => "data:bordered",
+    };
+    const link = { click() {} };
+    elements.qrcode.querySelector = (tag) => (tag === "canvas" ? code : null);
+    document.createElement = (tag) => (tag === "canvas" ? bordered : link);
+    document.body = { appendChild() {}, removeChild() {} };
+
+    clickHandlers["#download"]();
+
+    expect(link.href).toBe("data:bordered");
+    // 4 dots on each side, even for the smallest code, which is 21 dots wide.
+    const dot = code.width / 21;
+    expect(bordered.width - code.width).toBeGreaterThanOrEqual(8 * dot);
+    expect(bordered.height - code.height).toBeGreaterThanOrEqual(8 * dot);
   });
 });
 
@@ -68,6 +89,11 @@ describe("bundled qrcode.js", () => {
       expect(encode(text)).toBe(text);
     }
   );
+
+  test("encodes the first and last characters of each UTF-8 length", () => {
+    const text = "\u007f\u0080\u07ff\u0800\uffff\u{10000}";
+    expect(encode(text)).toBe(text);
+  });
 
   // These lengths need QR version 15 at the highest error correction level.
   test.each([192, 217])("encodes %i characters", (length) => {
