@@ -45,6 +45,7 @@ function buildSite(outDir) {
   for (const file of ["popup.png", "options.png", "sitemap.xml"]) {
     fs.copyFileSync(path.join(docsDir, file), path.join(outDir, file));
   }
+  fs.copyFileSync(path.join(root, "icon.png"), path.join(outDir, "icon.png"));
 }
 
 if (require.main === module) {

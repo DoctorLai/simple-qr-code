@@ -143,7 +143,7 @@ change the AdSense client ID, edit [`docs/site.json`](docs/site.json).
 simple-qr-code/        # the unpacked extension (manifest.json at its root)
   js/
     context.js         # MV3 background service worker (context menu)
-    qr.js              # popup editor, Copy Text, Download PNG
+    qr.js              # popup editor, Copy, Download
     lib/qrutils.js     # pure, unit-tested helpers
   _locales/            # i18n message catalogs
   images/              # icons
@@ -173,5 +173,5 @@ If this extension is useful to you, consider buying the author a coffee:
 ## Resources
 
 - Online tools: <https://helloacm.com/tools/>
-- How QR images are generated: <https://helloacm.com/how-to-generate-qr-image-using-google-api/>
+- How a 2015 version generated QR images online, with a Google API: <https://helloacm.com/how-to-generate-qr-image-using-google-api/>
 - Chrome Web Store listing: <https://chrome.google.com/webstore/detail/simple-qr-code-offline-no/kfhbhjigpkcbpmknfomdobahejfajado>

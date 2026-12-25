@@ -1,8 +1,8 @@
 # Privacy Policy
 
-**Extension:** Offline QR Code Generator/Editor
-**Developer:** Zhihua Lai ([justyy](https://steemyy.com))
-**Contact:** dr.zhihua.lai@gmail.com
+**Extension:** Offline QR Code Generator/Editor\
+**Developer:** Zhihua Lai ([justyy](https://steemyy.com))\
+**Contact:** dr.zhihua.lai@gmail.com\
 **Last updated:** 25 December 2026
 
 ## Summary
@@ -51,10 +51,9 @@ synchronization is handled by Google and governed by
 
 ## Clipboard and downloads
 
-- **Copy Text** writes the current QR text to your clipboard, only when you click
-  the copy control.
-- **Download PNG** saves the generated QR image to your device, only when you
-  click the download control.
+- **Copy** writes the current QR text to your clipboard, only when you click it.
+- **Download** saves the generated QR image to your device, only when you click
+  it.
 
 Neither action sends any data over the network.
 

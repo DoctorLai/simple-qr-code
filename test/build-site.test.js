@@ -32,7 +32,9 @@ describe("tutorial site", () => {
 
       expect(page.includes("adsbygoogle.js")).toBe(adsense.enabled);
       expect(sitemap).toContain(`<loc>${canonical}</loc>`);
-      for (const [, image] of page.matchAll(/<img\s+src="([^"]+)"/g)) {
+      for (const [, image] of page.matchAll(
+        /(?:<img\s+src|"icon" href)="([^"]+)"/g
+      )) {
         expect(fs.existsSync(path.join(outDir, image))).toBe(true);
       }
     } finally {
