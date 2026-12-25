@@ -78,7 +78,7 @@ document.addEventListener(
             }
 
             if (initialText.length > 0) {
-              renderQRCode(initialText);
+              updateQR(initialText);
             }
 
             function setStatus(message) {
@@ -96,6 +96,7 @@ document.addEventListener(
               try {
                 renderQRCode(nextText);
               } catch {
+                qrcodeContainer.innerHTML = ""; // so Download can't save a blank image
                 setStatus("Text is too long to encode as a QR code.");
                 return;
               }
