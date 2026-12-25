@@ -22,7 +22,9 @@ simple-qr-code/        # the unpacked extension (manifest.json lives here)
     lib/qrutils.js     # pure, unit-tested helpers
   _locales/            # i18n message catalogs
   images/              # icons
+docs/                  # tutorial site and its AdSense settings
 scripts/build.js       # packages the extension into dist/*.zip
+scripts/build-site.js  # builds the tutorial site into dist/site/
 test/                  # Jest unit tests
 ```
 
@@ -38,6 +40,7 @@ test/                  # Jest unit tests
 | `npm run coverage`     | Run tests and enforce the coverage threshold           |
 | `npm run check`        | Lint + format check + coverage (run before committing) |
 | `npm run build`        | Produce `dist/simple-qr-code-v<version>.zip`           |
+| `npm run build:site`   | Build the tutorial site into `dist/site/`              |
 | `npm run ci`           | `check` followed by `build`                            |
 
 ## Loading the extension locally
