@@ -79,7 +79,7 @@
 
 - **Tab URL to QR:** click the toolbar icon. The popup shows a QR code for the current page and updates live as you edit the text. Copy the text, reset to the tab URL, or download the PNG.
 - **Selected text to QR:** highlight text on any page, right-click, and choose _"Create QR Code from Selection or Tab URL"_. The popup opens pre-filled with the selected text; if nothing is selected, it uses the current tab URL.
-- **QR code to text:** scroll until the QR code is visible, open the popup, and click _"Read QR code on this page"_. The text of the code replaces the text in the box, ready to copy. If the page shows several codes, click again for the next one.
+- **QR code to text:** scroll until the QR code is visible, open the popup, and click _"Read QR code on this page"_. The text of the code replaces the text in the box, ready to copy. If the page shows several codes, click again for the next one. To read a code in an image file, use the online [QR Code Reader](https://helloacm.com/tools/qrcode-reader/) instead.
 - **Customize colors & theme:** open the extension **Options** to set the QR foreground/background colors and choose an Auto / Light / Dark theme.
 - **Keyboard shortcut:** press `Alt+Shift+Q` (configurable at `chrome://extensions/shortcuts`) to open the popup for the current tab.
 - **Hide the context menu:** open the extension **Options** and tick the box under **Context menu**.
