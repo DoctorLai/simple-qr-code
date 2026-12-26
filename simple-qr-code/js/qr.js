@@ -92,6 +92,7 @@ document.addEventListener(
                 setStatus("Enter text to generate a QR code.");
                 return;
               }
+              currentText = nextText;
               try {
                 renderQRCode(nextText);
               } catch {
@@ -99,7 +100,6 @@ document.addEventListener(
                 setStatus("Text is too long to encode as a QR code.");
                 return;
               }
-              currentText = nextText;
               output.textContent = nextText;
               setStatus(successMessage || appName);
             }
@@ -158,6 +158,59 @@ document.addEventListener(
                 });
             }
 
+            // Take a picture of the visible part of the page.
+            async function capturePage() {
+              const picture = new Image();
+              picture.src = await chrome.tabs.captureVisibleTab({
+                format: "png",
+              });
+              await picture.decode();
+              // The decoder accepts at most 4096 pixels on each side.
+              const scale = Math.min(
+                1,
+                4096 / Math.max(picture.width, picture.height)
+              );
+              const canvas = document.createElement("canvas");
+              canvas.width = Math.round(picture.width * scale);
+              canvas.height = Math.round(picture.height * scale);
+              const context = canvas.getContext("2d");
+              context.drawImage(picture, 0, 0, canvas.width, canvas.height);
+              return context.getImageData(0, 0, canvas.width, canvas.height);
+            }
+
+            // Show the text of a QR code on the page. If there are several, each
+            // click shows the next one. Look again after the last one.
+            let codes = [];
+            let shown = 0;
+            async function readPage() {
+              shown++;
+              if (shown >= codes.length) {
+                shown = 0;
+                try {
+                  codes = utils.readCodes(
+                    await capturePage(),
+                    QRReader.decodeQR
+                  );
+                } catch {
+                  codes = [];
+                  setStatus("Could not read this page.");
+                  return;
+                }
+              }
+              if (codes.length === 0) {
+                setStatus("No QR code is visible on this page.");
+                return;
+              }
+              textInput.value = codes[shown];
+              updateQR(codes[shown]);
+              setStatus(
+                codes.length === 1
+                  ? "Read the QR code on this page."
+                  : `QR code ${shown + 1} of ${codes.length}. Click again for the next.`
+              );
+            }
+
+            $("#read-page").click(readPage);
             $("#download").click(downloadQR);
             $("#copy-text").click(copyText);
             $("#reset").click(function () {

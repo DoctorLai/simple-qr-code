@@ -76,6 +76,11 @@
         font-weight: 600;
       }
 
+      .text-header {
+        display: flex;
+        justify-content: space-between;
+      }
+
       #qr-text {
         box-sizing: border-box;
         width: 100%;
@@ -172,9 +177,18 @@
         cursor: pointer;
       }
 
+      .text-header .iconlink {
+        margin-bottom: 6px;
+        color: var(--accent);
+      }
+
       .iconlink:hover {
         color: var(--accent);
         background: none;
+      }
+
+      .text-header .iconlink:hover {
+        text-decoration: underline;
       }
 
       .coffee {
@@ -196,12 +210,18 @@
     </style>
     <script src="js/jquery.js"></script>
     <script src="js/qrcode.min.js"></script>
+    <script src="js/qrreader.min.js"></script>
     <script src="js/lib/qrutils.js"></script>
     <script src="js/qr.js"></script>
   </head>
   <body>
     <div id="output"></div>
-    <label for="qr-text">QR text</label>
+    <div class="text-header">
+      <label for="qr-text">QR text</label>
+      <button id="read-page" class="iconlink" type="button">
+        Read QR code on this page
+      </button>
+    </div>
     <textarea id="qr-text" spellcheck="false"></textarea>
     <div id="qrcode"></div>
     <div class="actions">

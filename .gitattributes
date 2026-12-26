@@ -4,6 +4,7 @@
 # Keep third-party bundles out of GitHub language statistics.
 simple-qr-code/js/jquery.js linguist-vendored
 simple-qr-code/js/qrcode.min.js linguist-vendored
+simple-qr-code/js/qrreader.min.js linguist-vendored
 
 # Binary assets.
 *.png binary

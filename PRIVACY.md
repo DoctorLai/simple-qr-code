@@ -3,7 +3,7 @@
 **Extension:** Offline QR Code Generator/Editor\
 **Developer:** Zhihua Lai ([justyy](https://steemyy.com))\
 **Contact:** dr.zhihua.lai@gmail.com\
-**Last updated:** 25 December 2026
+**Last updated:** 26 December 2026
 
 ## Summary
 
@@ -17,8 +17,8 @@ Google AdSense.
 
 ## What data the extension accesses
 
-To do its one job — turning text or a page URL into a QR code — the extension
-processes the following **only on your device** and **only when you ask it to**:
+To make and read QR codes, the extension processes the following **only on your
+device** and **only when you ask it to**:
 
 - **The active tab's URL** — read when you open the popup or click the
   right-click context-menu item, so it can generate a QR code for the current
@@ -26,13 +26,16 @@ processes the following **only on your device** and **only when you ask it to**:
 - **Text you select** — read when you highlight text on a page and choose
   _"Create QR Code from Selection or Tab URL"_, so it can generate a QR code for
   that text.
+- **The visible part of the page** — captured as a picture when you click _"Read
+  QR code on this page"_ in the popup, so it can find the QR codes in it. The
+  picture is discarded once the codes are read.
 
-This information is used immediately to render a QR image and is **never sent
-anywhere**. It is not logged, not retained, and not transmitted off your device.
-When you use the context menu, the selected text or tab URL is held briefly in
-Chrome extension session storage so the popup can open pre-filled, then it is
-cleared immediately. This session value is not synced and does not survive a
-browser restart.
+This information is used immediately to make or read a QR code and is **never
+sent anywhere**. It is not logged, not retained, and not transmitted off your
+device. When you use the context menu, the selected text or tab URL is held
+briefly in Chrome extension session storage so the popup can open pre-filled,
+then it is cleared immediately. This session value is not synced and does not
+survive a browser restart.
 
 ## What data the extension stores
 
@@ -66,16 +69,17 @@ The extension does **not**:
 - collect personally identifiable information;
 - sell or share any user data with anyone.
 
-All QR generation happens locally using the bundled
-[`qrcode.js`](https://github.com/davidshimjs/qrcodejs) library.
+QR codes are made and read locally, using the bundled
+[`qrcode.js`](https://github.com/davidshimjs/qrcodejs) and
+[`qr`](https://github.com/paulmillr/qr) libraries.
 
 ## Permissions
 
-| Permission     | Why it is needed                                                    |
-| -------------- | ------------------------------------------------------------------- |
-| `activeTab`    | Read the current tab's URL when you open the popup or context menu. |
-| `storage`      | Save the preferences described above (theme, QR colors, menu).      |
-| `contextMenus` | Add the right-click _"Create QR Code"_ menu item.                   |
+| Permission     | Why it is needed                                                                                               |
+| -------------- | -------------------------------------------------------------------------------------------------------------- |
+| `activeTab`    | Read the current tab's URL when you open the popup or context menu, and the QR codes on the page when you ask. |
+| `storage`      | Save the preferences described above (theme, QR colors, menu).                                                 |
+| `contextMenus` | Add the right-click _"Create QR Code"_ menu item.                                                              |
 
 The extension requests the minimum permissions required for these features and
 uses them for no other purpose.

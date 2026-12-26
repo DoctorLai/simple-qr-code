@@ -6,11 +6,11 @@
     <title>Offline QR Code Generator tutorial: make QR codes in Chrome</title>
     <meta
       name="description"
-      content="Turn the current page's address or any selected text into a QR code in Chrome. Edit the text, change the colors, and save the code as a PNG, all offline."
+      content="Make a QR code from the current page or selected text in Chrome, read the QR codes on a page without a phone, and save codes as PNG images, all offline."
     />
     <meta
       name="keywords"
-      content="QR code generator, offline QR code, QR code editor, URL to QR code, text to QR code, QR code PNG, QR code colors, Chrome extension"
+      content="QR code generator, offline QR code, QR code editor, URL to QR code, text to QR code, read QR code, QR code reader, QR code PNG, QR code colors, Chrome extension"
     />
     <link rel="canonical" href="https://doctorlai.github.io/simple-qr-code/" />
     <link rel="icon" href="icon.png" />
@@ -21,7 +21,7 @@
     />
     <meta
       property="og:description"
-      content="Turn the current page's address or any selected text into a QR code in Chrome. Edit the text, change the colors, and save the code as a PNG, all offline."
+      content="Make a QR code from the current page or selected text in Chrome, read the QR codes on a page without a phone, and save codes as PNG images, all offline."
     />
     <meta
       property="og:url"
@@ -100,12 +100,14 @@
       <h1>Offline QR Code Generator tutorial</h1>
       <p>
         Offline QR Code Generator/Editor is a Chrome extension that turns the
-        current page's address, or any text you select, into a QR code. It makes
-        the codes on your computer and sends nothing over the internet.
+        current page's address, or any text you select, into a QR code. It also
+        reads the QR codes on a page. It does all this on your computer and
+        sends nothing over the internet.
       </p>
       <p>
         In this tutorial you install the extension, make QR codes from a page
-        and from selected text, and save one in your own colors.
+        and from selected text, read one without a phone, and choose your own
+        colors.
       </p>
       <p>
         <a
@@ -148,8 +150,8 @@
       <p>
         <img
           src="popup.png"
-          width="346"
-          height="567"
+          width="316"
+          height="578"
           alt="The popup, with the QR text box, the QR code, and the Download, Copy, and Reset URL buttons"
         />
       </p>
@@ -176,7 +178,20 @@
         <li><b>Reset URL</b> brings back the current page's address.</li>
       </ul>
 
-      <h2>5. Change the colors and theme</h2>
+      <h2>5. Read a QR code on a page</h2>
+      <p>
+        You don't need a phone to see what a QR code on a page says. Scroll
+        until the code is in view, open the popup, and click
+        <b>Read QR code on this page</b>. The text of the code appears in the
+        <b>QR text</b> box, and <b>Copy</b> copies it. The extension never opens
+        a link by itself, so you can check where a code leads first.
+      </p>
+      <p>
+        If the page shows more than one code, click again for the next one. To
+        try it, scroll up to the picture in step 2, which has a QR code in it.
+      </p>
+
+      <h2>6. Change the colors and theme</h2>
       <p>
         Click <b>Settings</b> in the popup. Your changes are saved as you make
         them.
@@ -214,6 +229,11 @@
           <b>The popup says the text is too long.</b> A code can hold 1,270
           English letters or about 420 Chinese characters. Use shorter text, or
           a link to it.
+        </li>
+        <li>
+          <b>The popup says that no QR code is visible.</b> It checks only the
+          part of the page that you can see, so scroll until the whole code is
+          in view. If the code is very small, zoom in.
         </li>
         <li>
           <b>Your phone can't read the code.</b> The longer the text, the

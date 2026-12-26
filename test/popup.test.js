@@ -7,12 +7,22 @@ const vm = require("vm");
 const jsDir = path.join(__dirname, "..", "simple-qr-code", "js");
 
 // Runs the popup scripts for a tab, with minimal stand-ins for the browser.
-function openPopup(url) {
+// `takePicture` returns the pixels that the tab shows.
+function openPopup(url, takePicture) {
   const elements = {};
   const clickHandlers = {};
   const context = vm.createContext({
+    self: {},
+    TextDecoder,
+    Uint8ClampedArray,
+    Image: class {
+      async decode() {}
+    },
     navigator: { userAgent: "" },
     document: {
+      createElement: () => ({
+        getContext: () => ({ drawImage() {}, getImageData: takePicture }),
+      }),
       documentElement: { tagName: "html", removeAttribute() {} },
       addEventListener: (event, listener) => listener(),
       getElementById: (id) =>
@@ -27,14 +37,22 @@ function openPopup(url) {
     }),
     chrome: {
       runtime: { getManifest: () => ({ name: "QR", version: "1.0.0" }) },
-      tabs: { query: (options, callback) => callback([{ url }]) },
+      tabs: {
+        query: (options, callback) => callback([{ url }]),
+        captureVisibleTab: async () => "data:,",
+      },
       storage: {
         session: { get: (keys, callback) => callback({}) },
         sync: { get: (keys, callback) => callback({}) },
       },
     },
   });
-  for (const file of ["qrcode.min.js", "qr.js"]) {
+  for (const file of [
+    "qrcode.min.js",
+    "qrreader.min.js",
+    "lib/qrutils.js",
+    "qr.js",
+  ]) {
     vm.runInContext(fs.readFileSync(path.join(jsDir, file), "utf8"), context);
   }
   return { ...context, elements, clickHandlers };
@@ -69,6 +87,75 @@ describe("popup", () => {
     const dot = code.width / 21;
     expect(bordered.width - code.width).toBeGreaterThanOrEqual(8 * dot);
     expect(bordered.height - code.height).toBeGreaterThanOrEqual(8 * dot);
+  });
+});
+
+describe("Read QR code on this page", () => {
+  const { QRCode } = openPopup("");
+
+  // Draws codes of the same size side by side, with 3 pixels for each dot.
+  function draw(...texts) {
+    const codes = texts.map((text) => {
+      const element = { childNodes: [{ style: {} }] };
+      const correctLevel = QRCode.CorrectLevel.L;
+      return new QRCode(element, { text, correctLevel })._oQRCode;
+    });
+    const dots = codes[0].getModuleCount();
+    const size = (dots + 8) * 3;
+    const width = size * codes.length;
+    const data = new Uint8ClampedArray(width * size * 4).fill(255);
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < width; x++) {
+        const row = Math.floor(y / 3) - 4;
+        const column = Math.floor((x % size) / 3) - 4;
+        const inside =
+          Math.min(row, column) >= 0 && Math.max(row, column) < dots;
+        if (inside && codes[Math.floor(x / size)].isDark(row, column)) {
+          data.fill(0, (y * width + x) * 4, (y * width + x) * 4 + 3);
+        }
+      }
+    }
+    return { width, height: size, data };
+  }
+
+  test("shows the next code on each click", async () => {
+    const texts = ["https://example.com/a.apk", "https://example.com/b.ipa"];
+    const { elements, clickHandlers } = openPopup("", () => draw(...texts));
+    const shown = [];
+    for (let click = 0; click < 3; click++) {
+      await clickHandlers["#read-page"]();
+      shown.push(elements["qr-text"].value);
+    }
+
+    expect(shown.slice(0, 2).sort()).toEqual(texts);
+    expect(shown[2]).toBe(shown[0]);
+    expect(elements.output2.textContent).toMatch("QR code 1 of 2.");
+  });
+
+  test("copies the text of a code that is too long to draw again", async () => {
+    const text = "x".repeat(1500);
+    const popup = openPopup("https://a.dev", () => draw(text));
+    const writeText = jest.fn(async () => {});
+    popup.navigator.clipboard = { writeText };
+
+    await popup.clickHandlers["#read-page"]();
+    popup.clickHandlers["#copy-text"]();
+
+    expect(writeText).toHaveBeenCalledWith(text);
+  });
+
+  test("leaves the text alone when it finds no code", async () => {
+    const blank = { width: 9, height: 9, data: new Uint8ClampedArray(324) };
+    const { elements, clickHandlers, chrome } = openPopup("tab", () => blank);
+    await clickHandlers["#read-page"]();
+    expect(elements.output2.textContent).toMatch("No QR code");
+
+    chrome.tabs.captureVisibleTab = async () => {
+      throw new Error("Chrome does not allow this page to be captured");
+    };
+    await clickHandlers["#read-page"]();
+    expect(elements.output2.textContent).toMatch("Could not read");
+    expect(elements["qr-text"].value).toBe("tab");
   });
 });
 

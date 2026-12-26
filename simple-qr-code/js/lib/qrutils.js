@@ -117,11 +117,59 @@
     return value === "light" || value === "dark" ? value : "auto";
   }
 
+  /** Paint a rectangle of an RGBA image white. */
+  function paintWhite(image, box) {
+    var left = Math.max(0, Math.floor(box.x));
+    var right = Math.min(image.width, Math.ceil(box.x + box.width));
+    var top = Math.max(0, Math.floor(box.y));
+    var bottom = Math.min(image.height, Math.ceil(box.y + box.height));
+    for (var y = top; y < bottom; y++) {
+      var row = y * image.width;
+      image.data.fill(255, (row + left) * 4, (row + right) * 4);
+    }
+  }
+
+  /**
+   * Read the QR codes in an image. The decoder finds one code at a time, so each
+   * code is painted over before looking for the next one.
+   *
+   * @param {{width: number, height: number, data: Uint8ClampedArray}} image
+   *   RGBA pixels, at most 4096 on each side; this changes them
+   * @param {Function} decodeQR  the decoder, QRReader.decodeQR
+   * @returns {string[]} the text of each code, without duplicates
+   */
+  function readCodes(image, decodeQR) {
+    var texts = [];
+    var box;
+    var options = {
+      // The default limits suit video, and miss a code next to a damaged one.
+      effort: Infinity,
+      timeLimit: Infinity,
+      pointsOnDetect: function (points) {
+        box = points.boundingBox;
+      },
+    };
+    for (var i = 0; i < 50; i++) {
+      var text;
+      try {
+        text = decodeQR(image, options);
+      } catch {
+        break; // It throws when there are no more codes.
+      }
+      if (texts.indexOf(text) === -1) {
+        texts.push(text);
+      }
+      paintWhite(image, box);
+    }
+    return texts;
+  }
+
   return {
     pickQrText: pickQrText,
     sanitizeFilename: sanitizeFilename,
     normalizeHexColor: normalizeHexColor,
     normalizeTheme: normalizeTheme,
+    readCodes: readCodes,
     DEFAULTS: DEFAULTS,
   };
 });
