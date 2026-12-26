@@ -1,6 +1,6 @@
 # Offline QR Code Generator/Editor
 
-> A fast, ads-free, **fully offline** Chrome extension that turns the current tab URL - or any selected text - into a QR code you can edit and download.
+> A fast, ads-free, **fully offline** Chrome extension that turns the current tab URL - or any selected text - into a QR code you can edit and download. It also reads the QR codes on a page.
 
 <!-- Build & project -->
 
@@ -44,7 +44,7 @@
 
 [Tutorial](https://doctorlai.github.io/simple-qr-code/) · [Ask DeepWiki](https://deepwiki.com/doctorlai/simple-qr-code)
 
-<img width="457" height="850" alt="Popup with the QR text, the QR code, and its buttons" src="https://github.com/user-attachments/assets/750defca-7429-4eba-ad25-d54cfceb460f" />
+<img width="316" height="578" alt="Popup with the QR text, the QR code, and its buttons" src="docs/popup.png" />
 <img width="814" height="1226" alt="Options page with the theme, QR colors, and context menu setting" src="https://github.com/user-attachments/assets/44e4bc8f-ecaa-454e-8c8f-f69cf404b004" />
 
 ## Features
@@ -52,6 +52,7 @@
 - **100% offline & fast** - QR codes are generated locally with [`qrcode.js`](https://github.com/davidshimjs/qrcodejs); no network requests, ever.
 - **One click** - open the popup to instantly get a QR code for the current tab URL.
 - **Context-menu support** - select any text on a page, right-click, and choose _"Create QR Code from Selection or Tab URL"_ to open the popup pre-filled with that text.
+- **Read QR codes** - click _"Read QR code on this page"_ in the popup to see what a code says without a phone. Codes are read locally with [`qr`](https://github.com/paulmillr/qr).
 - **Inline editing** - edit QR text directly in the popup without modal prompts.
 - **Download as PNG** - save generated QR images from the popup.
 - **Copy QR text** - copy the current popup text back to your clipboard.
@@ -78,6 +79,7 @@
 
 - **Tab URL to QR:** click the toolbar icon. The popup shows a QR code for the current page and updates live as you edit the text. Copy the text, reset to the tab URL, or download the PNG.
 - **Selected text to QR:** highlight text on any page, right-click, and choose _"Create QR Code from Selection or Tab URL"_. The popup opens pre-filled with the selected text; if nothing is selected, it uses the current tab URL.
+- **QR code to text:** scroll until the QR code is visible, open the popup, and click _"Read QR code on this page"_. The text of the code replaces the text in the box, ready to copy. If the page shows several codes, click again for the next one.
 - **Customize colors & theme:** open the extension **Options** to set the QR foreground/background colors and choose an Auto / Light / Dark theme.
 - **Keyboard shortcut:** press `Alt+Shift+Q` (configurable at `chrome://extensions/shortcuts`) to open the popup for the current tab.
 - **Hide the context menu:** open the extension **Options** and tick the box under **Context menu**.
@@ -86,11 +88,11 @@
 
 This extension asks for the minimum it needs and collects **no data**:
 
-| Permission     | Why it is needed                                                    |
-| -------------- | ------------------------------------------------------------------- |
-| `activeTab`    | Read the current tab's URL when you open the popup or context menu. |
-| `storage`      | Save your preferences (theme, QR colors, context-menu visibility).  |
-| `contextMenus` | Add the right-click _"Create QR Code"_ menu item.                   |
+| Permission     | Why it is needed                                                                                               |
+| -------------- | -------------------------------------------------------------------------------------------------------------- |
+| `activeTab`    | Read the current tab's URL when you open the popup or context menu, and the QR codes on the page when you ask. |
+| `storage`      | Save your preferences (theme, QR colors, context-menu visibility).                                             |
+| `contextMenus` | Add the right-click _"Create QR Code"_ menu item.                                                              |
 
 ## Privacy
 
@@ -143,7 +145,7 @@ change the AdSense client ID, edit [`docs/site.json`](docs/site.json).
 simple-qr-code/        # the unpacked extension (manifest.json at its root)
   js/
     context.js         # MV3 background service worker (context menu)
-    qr.js              # popup editor, Copy, Download
+    qr.js              # popup: edit, read, copy, download
     lib/qrutils.js     # pure, unit-tested helpers
   _locales/            # i18n message catalogs
   images/              # icons

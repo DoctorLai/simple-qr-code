@@ -9,7 +9,7 @@ const globals = require("globals");
  *   1. Extension runtime code  -> browser + service worker + webextension globals
  *   2. Tooling / tests         -> Node + Jest globals
  *
- * Minified third-party bundles (jQuery, qrcode) are ignored.
+ * Minified third-party bundles (jQuery, qrcode, qrreader) are ignored.
  */
 module.exports = [
   {
@@ -19,6 +19,7 @@ module.exports = [
       "coverage/**",
       "simple-qr-code/js/jquery.js",
       "simple-qr-code/js/qrcode.min.js",
+      "simple-qr-code/js/qrreader.min.js",
     ],
   },
   {
@@ -33,6 +34,7 @@ module.exports = [
         $: "readonly",
         jQuery: "readonly",
         QRCode: "readonly",
+        QRReader: "readonly",
         QRUtils: "readonly",
         module: "writable",
       },

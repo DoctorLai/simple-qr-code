@@ -5,6 +5,7 @@ const {
   sanitizeFilename,
   normalizeHexColor,
   normalizeTheme,
+  readCodes,
   DEFAULTS,
 } = require("../simple-qr-code/js/lib/qrutils");
 
@@ -127,6 +128,35 @@ describe("normalizeTheme", () => {
     expect(normalizeTheme("")).toBe("auto");
     expect(normalizeTheme(undefined)).toBe("auto");
     expect(normalizeTheme(null)).toBe("auto");
+  });
+});
+
+describe("readCodes", () => {
+  // A stand-in decoder that treats each dark pixel as a code.
+  function decodePixel({ width, data }, { pointsOnDetect }) {
+    const pixel = data.findIndex((value) => value < 255) / 4;
+    if (pixel < 0) {
+      throw new Error("No code found");
+    }
+    const x = pixel % width;
+    const y = Math.floor(pixel / width);
+    pointsOnDetect({ boundingBox: { x, y, width: 1, height: 1 } });
+    return String(data[pixel * 4]);
+  }
+
+  function imageWith(values) {
+    const data = new Uint8ClampedArray(3 * 2 * 4).fill(255);
+    values.forEach((value, pixel) => (data[pixel * 4] = value));
+    return { width: 3, height: 2, data };
+  }
+
+  test("returns the text of each code once", () => {
+    const image = imageWith([10, 20, 10, 255, 255, 30]);
+    expect(readCodes(image, decodePixel)).toEqual(["10", "20", "30"]);
+  });
+
+  test("returns nothing when there is no code", () => {
+    expect(readCodes(imageWith([]), decodePixel)).toEqual([]);
   });
 });
 
